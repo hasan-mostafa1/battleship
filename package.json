@@ -1,10 +1,10 @@
 {
-  "name": "template",
-  "version": "1.0.1",
-  "description": "Template repo with frequently reused setup code to save time",
+  "name": "battleship",
+  "version": "1.0.0",
+  "description": "An implementation of the classic game ‘Battleship’ using TDD",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
     "build": "webpack --config webpack.prod.js",
     "dev": "webpack serve --config webpack.dev.js",
     "deploy": "git subtree push --prefix dist origin gh-pages",
@@ -15,23 +15,27 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hasan-mostafa1/template.git"
+    "url": "git+https://github.com/hasan-mostafa1/battleship.git"
   },
   "keywords": [],
   "author": "hasan_mostafa <hasanalimostafa1@gmail.com>",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hasan-mostafa1/template/issues"
+    "url": "https://github.com/hasan-mostafa1/battleship/issues"
   },
-  "homepage": "https://github.com/hasan-mostafa1/template#readme",
+  "homepage": "https://github.com/hasan-mostafa1/battleship#readme",
   "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
     "@eslint/js": "^9.36.0",
+    "babel-jest": "^30.2.0",
     "css-loader": "^7.1.2",
     "eslint": "^9.36.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^16.4.0",
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.6.4",
+    "jest": "^30.2.0",
     "prettier": "3.6.2",
     "style-loader": "^4.0.0",
     "webpack": "^5.101.3",
