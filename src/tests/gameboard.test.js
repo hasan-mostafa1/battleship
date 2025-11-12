@@ -49,3 +49,24 @@ test("Wrong coordinates", () => {
     newGameboard.placeShip(xCoordinate, yCoordinate, shipLength),
   ).toThrow("Wrong coordinates!");
 });
+
+test("receive an attack", () => {
+  const newGameboard = new Gameboard();
+  const shipLength = 1;
+  const xCoordinate = 0;
+  const yCoordinate = 0;
+  newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
+  newGameboard.receiveAttack(0, 0);
+  expect(newGameboard.gameboard[xCoordinate][yCoordinate].numOfHits).toBe(1);
+  expect(newGameboard.gameboard[xCoordinate][yCoordinate].isSunk).toBeTruthy();
+});
+
+test("receive a missed attack", () => {
+  const newGameboard = new Gameboard();
+  const shipLength = 1;
+  const xCoordinate = 0;
+  const yCoordinate = 0;
+  newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
+  newGameboard.receiveAttack(0, 1);
+  expect(newGameboard.missedShots.length).toBe(1);
+});

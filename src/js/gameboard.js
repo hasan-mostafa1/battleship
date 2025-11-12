@@ -8,6 +8,10 @@ class Gameboard {
     return this.#gameboard;
   }
 
+  get missedShots() {
+    return this.#missedShots;
+  }
+
   placeShip(xCoordinate, yCoordinate, shipLength) {
     if (this.#checkAvailability(xCoordinate, yCoordinate)) {
       let shipCoordinates = [[xCoordinate, yCoordinate]];
@@ -69,6 +73,15 @@ class Gameboard {
       yCoordinate >= 0 &&
       !this.#gameboard[xCoordinate][yCoordinate]
     );
+  }
+
+  receiveAttack(xCoordinate, yCoordinate) {
+    const target = this.#gameboard[xCoordinate][yCoordinate];
+    if (!target || target.isSunk()) {
+      this.#missedShots.push([xCoordinate, yCoordinate]);
+    } else {
+      target.hit();
+    }
   }
 }
 
