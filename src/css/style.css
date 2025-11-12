@@ -1,0 +1,66 @@
+
+.container {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    background-color: #292a2c;
+}
+
+.container .gameboard {
+    display: grid;
+    color: #ffffff;
+    gap: 5px;
+}
+
+.gameboard p {
+    justify-self: center;
+}
+
+.container .columns {
+    display: grid;
+    grid-template-columns: repeat(10,40px);
+    justify-content: end;
+    justify-items: center;
+    align-items:start;
+    color: #ffffff;
+}
+
+.container .section {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 5px;
+
+}
+
+.container .rows {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+.container .grid {
+    border: 1px solid #0f51a7;
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+}
+
+.container .cell {
+    border: 1px solid #0f51a7;
+}
+
+
+.cell.miss-shot {
+    background-color: #a7720f;
+}
+
+.cell.ship {
+    background-color: #358615;
+}
+
+.cell.hit {
+    background-color: #a31906;
+}
