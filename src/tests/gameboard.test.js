@@ -1,0 +1,51 @@
+import { Gameboard } from "../js/gameboard";
+import { Ship } from "../js/ship";
+
+test("Create new gameboard", () => {
+  const newGameboard = new Gameboard();
+  expect(newGameboard).toBeDefined();
+});
+
+test("Get the gameboard", () => {
+  const newGameboard = new Gameboard();
+  expect(newGameboard.gameboard).toEqual(
+    Array.from({ length: 10 }, () => Array(10).fill(null)),
+  );
+});
+
+test("Place a ship on the gameboard (happy path 1)", () => {
+  const newGameboard = new Gameboard();
+  const shipLength = 1;
+  const xCoordinate = 0;
+  const yCoordinate = 0;
+  newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
+  expect(typeof newGameboard.gameboard[xCoordinate][yCoordinate]).toEqual(
+    "object",
+  );
+});
+
+test("Place a ship on the gameboard (happy path 2)", () => {
+  jest.spyOn(Math, "random").mockReturnValue(0.3);
+  const newGameboard = new Gameboard();
+  const shipLength = 2;
+  const xCoordinate = 0;
+  const yCoordinate = 9;
+  newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
+  expect(
+    newGameboard.gameboard[xCoordinate][yCoordinate] instanceof Ship,
+  ).toBeTruthy();
+  expect(
+    newGameboard.gameboard[xCoordinate + 1][yCoordinate] instanceof Ship,
+  ).toBeTruthy();
+});
+
+test("Wrong coordinates", () => {
+  const newGameboard = new Gameboard();
+  const shipLength = 2;
+  const xCoordinate = 0;
+  const yCoordinate = 10;
+
+  expect(() =>
+    newGameboard.placeShip(xCoordinate, yCoordinate, shipLength),
+  ).toThrow("Wrong coordinates!");
+});
