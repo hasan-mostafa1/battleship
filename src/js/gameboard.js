@@ -3,6 +3,7 @@ import { Ship } from "./ship";
 class Gameboard {
   #gameboard = Array.from({ length: 10 }, () => Array(10).fill(null));
   #missedShots = [];
+  #ships = [];
 
   get gameboard() {
     return this.#gameboard;
@@ -54,6 +55,7 @@ class Gameboard {
 
       if (shipCoordinates.length === shipLength) {
         const newShip = new Ship(shipLength);
+        this.#ships.push(newShip);
         shipCoordinates.forEach((coordinates) => {
           this.#gameboard[coordinates[0]][coordinates[1]] = newShip;
         });
@@ -82,6 +84,15 @@ class Gameboard {
     } else {
       target.hit();
     }
+  }
+
+  allShipsSunk() {
+    this.#ships.forEach((ship) => {
+      if (!ship.isSunk()) {
+        return false;
+      }
+    });
+    return true;
   }
 }
 

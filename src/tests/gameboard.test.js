@@ -70,3 +70,12 @@ test("receive a missed attack", () => {
   newGameboard.receiveAttack(0, 1);
   expect(newGameboard.missedShots.length).toBe(1);
 });
+
+test("check if all ships has sunk", () => {
+  const newGameboard = new Gameboard();
+  newGameboard.placeShip(0, 0, 1);
+  newGameboard.placeShip(2, 9, 1);
+  newGameboard.receiveAttack(0, 0);
+  newGameboard.receiveAttack(2, 9);
+  expect(newGameboard.allShipsSunk()).toBeTruthy();
+});
