@@ -26,6 +26,7 @@ class GameDriver {
     GameDriver.normalPlayer = normalPlayer;
     GameDriver.computer = computer;
     DisplayController.renderGrids();
+    DisplayController.changeWaitingStatus();
   }
 
   static userAttack(xCoordinate, yCoordinate) {
@@ -39,6 +40,7 @@ class GameDriver {
 
       GameDriver.playingTurn = "computer";
       DisplayController.renderGrids();
+      DisplayController.changeWaitingStatus();
       setTimeout(GameDriver.computerAttack, 2000);
     }
   }
@@ -62,6 +64,7 @@ class GameDriver {
     } while (cell === "hit" || cell === "miss");
     GameDriver.playingTurn = "normalPlayer";
     DisplayController.renderGrids();
+    DisplayController.changeWaitingStatus();
   }
 }
 

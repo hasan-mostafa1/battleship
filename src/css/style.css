@@ -78,3 +78,8 @@ dialog::backdrop {
     background-color: #3a3a3a;
     opacity: 0.5;
 }
+
+.waiting {
+    opacity: 0.2;
+
+}

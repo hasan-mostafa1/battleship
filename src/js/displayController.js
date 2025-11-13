@@ -59,6 +59,18 @@ class DisplayController {
     dialog.appendChild(p);
     dialog.showModal();
   }
+
+  static changeWaitingStatus() {
+    const normalPlayerGameboard = document.querySelector(".gameboard.player1");
+    const computerGameboard = document.querySelector(".gameboard.player2");
+    if (GameDriver.playingTurn === "normalPlayer") {
+      normalPlayerGameboard.classList.add("waiting");
+      computerGameboard.classList.remove("waiting");
+    } else {
+      computerGameboard.classList.add("waiting");
+      normalPlayerGameboard.classList.remove("waiting");
+    }
+  }
 }
 
 export { DisplayController };
