@@ -36,6 +36,7 @@ class DisplayController {
         } else if (computer.gameboard.grid[i][j] === "hit") {
           cell.classList.add("hit");
         }
+
         cell.dataset.xCoordinate = i;
         cell.dataset.YCoordinate = j;
         cell.addEventListener("click", (e) => {
@@ -49,6 +50,14 @@ class DisplayController {
         computerGrid.appendChild(cell);
       }
     }
+  }
+
+  static showResult(result) {
+    const dialog = document.querySelector(".result");
+    const p = document.createElement("p");
+    p.textContent = result;
+    dialog.appendChild(p);
+    dialog.showModal();
   }
 }
 

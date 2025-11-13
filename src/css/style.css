@@ -64,3 +64,17 @@
 .cell.hit {
     background-color: #a31906;
 }
+
+/* Dialog layout */
+dialog {
+    border: none;
+    border-radius: 10px;
+    width: 400px;
+    margin: auto;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background-color: #3a3a3a;
+    opacity: 0.5;
+}

@@ -34,7 +34,7 @@ class GameDriver {
       GameDriver.computer.gameboard.receiveAttack(xCoordinate, yCoordinate);
       //check win
       if (GameDriver.computer.gameboard.allShipsSunk()) {
-        console.log("You win");
+        DisplayController.showResult("You win");
       }
 
       GameDriver.playingTurn = "computer";
@@ -56,7 +56,7 @@ class GameDriver {
         );
         //check win
         if (GameDriver.normalPlayer.gameboard.allShipsSunk()) {
-          console.log("computer win");
+          DisplayController.showResult("You lose");
         }
       }
     } while (cell === "hit" || cell === "miss");
