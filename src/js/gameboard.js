@@ -1,16 +1,11 @@
 import { Ship } from "./ship";
 
 class Gameboard {
-  #gameboard = Array.from({ length: 10 }, () => Array(10).fill(null));
-  #missedShots = [];
+  #grid = Array.from({ length: 10 }, () => Array(10).fill(null));
   #ships = [];
 
-  get gameboard() {
-    return this.#gameboard;
-  }
-
-  get missedShots() {
-    return this.#missedShots;
+  get grid() {
+    return this.#grid;
   }
 
   placeShip(xCoordinate, yCoordinate, shipLength) {
@@ -57,7 +52,7 @@ class Gameboard {
         const newShip = new Ship(shipLength);
         this.#ships.push(newShip);
         shipCoordinates.forEach((coordinates) => {
-          this.#gameboard[coordinates[0]][coordinates[1]] = newShip;
+          this.#grid[coordinates[0]][coordinates[1]] = newShip;
         });
       } else {
         throw new Error("Wrong coordinates!");
@@ -73,26 +68,28 @@ class Gameboard {
       xCoordinate >= 0 &&
       yCoordinate < 10 &&
       yCoordinate >= 0 &&
-      !this.#gameboard[xCoordinate][yCoordinate]
+      !this.#grid[xCoordinate][yCoordinate]
     );
   }
 
   receiveAttack(xCoordinate, yCoordinate) {
-    const target = this.#gameboard[xCoordinate][yCoordinate];
-    if (!target || target.isSunk()) {
-      this.#missedShots.push([xCoordinate, yCoordinate]);
-    } else {
+    const target = this.#grid[xCoordinate][yCoordinate];
+    if (!target) {
+      this.#grid[xCoordinate][yCoordinate] = "miss";
+    } else if (!target.isSunk()) {
       target.hit();
+      this.#grid[xCoordinate][yCoordinate] = "hit";
     }
   }
 
   allShipsSunk() {
+    let flag = true;
     this.#ships.forEach((ship) => {
       if (!ship.isSunk()) {
-        return false;
+        flag = false;
       }
     });
-    return true;
+    return flag;
   }
 }
 

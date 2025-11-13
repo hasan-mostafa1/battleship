@@ -8,7 +8,7 @@ test("Create new gameboard", () => {
 
 test("Get the gameboard", () => {
   const newGameboard = new Gameboard();
-  expect(newGameboard.gameboard).toEqual(
+  expect(newGameboard.grid).toEqual(
     Array.from({ length: 10 }, () => Array(10).fill(null)),
   );
 });
@@ -19,9 +19,7 @@ test("Place a ship on the gameboard (happy path 1)", () => {
   const xCoordinate = 0;
   const yCoordinate = 0;
   newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
-  expect(typeof newGameboard.gameboard[xCoordinate][yCoordinate]).toEqual(
-    "object",
-  );
+  expect(typeof newGameboard.grid[xCoordinate][yCoordinate]).toEqual("object");
 });
 
 test("Place a ship on the gameboard (happy path 2)", () => {
@@ -32,10 +30,10 @@ test("Place a ship on the gameboard (happy path 2)", () => {
   const yCoordinate = 9;
   newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
   expect(
-    newGameboard.gameboard[xCoordinate][yCoordinate] instanceof Ship,
+    newGameboard.grid[xCoordinate][yCoordinate] instanceof Ship,
   ).toBeTruthy();
   expect(
-    newGameboard.gameboard[xCoordinate + 1][yCoordinate] instanceof Ship,
+    newGameboard.grid[xCoordinate + 1][yCoordinate] instanceof Ship,
   ).toBeTruthy();
 });
 
@@ -57,8 +55,7 @@ test("receive an attack", () => {
   const yCoordinate = 0;
   newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
   newGameboard.receiveAttack(0, 0);
-  expect(newGameboard.gameboard[xCoordinate][yCoordinate].numOfHits).toBe(1);
-  expect(newGameboard.gameboard[xCoordinate][yCoordinate].isSunk).toBeTruthy();
+  expect(newGameboard.grid[xCoordinate][yCoordinate]).toEqual("hit");
 });
 
 test("receive a missed attack", () => {
@@ -68,7 +65,7 @@ test("receive a missed attack", () => {
   const yCoordinate = 0;
   newGameboard.placeShip(xCoordinate, yCoordinate, shipLength);
   newGameboard.receiveAttack(0, 1);
-  expect(newGameboard.missedShots.length).toBe(1);
+  expect(newGameboard.grid[0][1]).toEqual("miss");
 });
 
 test("check if all ships has sunk", () => {
